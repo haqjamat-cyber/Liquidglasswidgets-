@@ -33,9 +33,6 @@ open class GlassWidgetBase : AppWidgetProvider() {
         views.setTextColor(R.id.widget_detail, prefs.getInt("text_color", Color.WHITE))
         views.setTextViewTextSize(R.id.widget_title, 0, prefs.getInt("font_size", 30).toFloat())
         views.setTextViewTextSize(R.id.widget_detail, 0, prefs.getInt("small_size", 14).toFloat())
-        val font = prefs.getString("font_family", "sans-serif") ?: "sans-serif"
-        views.setInt(R.id.widget_title, "setTypeface", Typeface.create(font, Typeface.NORMAL))
-        views.setInt(R.id.widget_detail, "setTypeface", Typeface.create(font, Typeface.NORMAL))
         if (clockMode()) {
             views.setViewVisibility(R.id.widget_clock, android.view.View.VISIBLE)
             views.setViewVisibility(R.id.widget_title, android.view.View.GONE)
